@@ -1,0 +1,12 @@
+# OS and editor metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.log
+.vscode/
+.idea/
+
+# Large generated PDF test export (kept locally; exceeds GitHub 50 MB warning & causes HTTP 408)
+documentation/portfolio-test-export.pdf
+

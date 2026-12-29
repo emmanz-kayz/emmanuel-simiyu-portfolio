@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Emmanuel Simiyu — Emmanz Kay. Professional portfolio in graphic design, AI-assisted creativity, web development and digital solutions.">
+<meta name="author" content="Emmanuel Simiyu">
+<title>Emmanuel Simiyu | Emmanz Kay — Creative & Technology Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#111311;--dark:#191c19;--red:#c62828;--green:#17834b;
+  --white:#fff;--paper:#f4f3ef;--muted:#777b75;--line:#deded8;
+  --heading:'Oswald',sans-serif;--body:'DM Sans',sans-serif;--editorial:'Playfair Display',serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:75px}
+body{font-family:var(--body);color:var(--black);background:var(--paper);line-height:1.55}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit}
+.container{width:min(1160px,90%);margin:auto}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:2.6px;text-transform:uppercase;color:var(--green)}
+.section-title{font-family:var(--heading);font-size:clamp(36px,5vw,66px);line-height:.98;text-transform:uppercase;letter-spacing:-.7px}
+.section-intro{max-width:650px;color:var(--muted);margin-top:14px;font-size:13px}
+.red-line{width:52px;height:5px;background:var(--red);margin:19px 0}
+.green-text{color:var(--green)}.red-text{color:var(--red)}
+.page{position:relative;padding:105px 0;min-height:100vh;overflow:hidden}
+.page-dark{background:var(--black);color:var(--white)}
+.page-white{background:var(--white)}
+.page-paper{background:var(--paper)}
+.page-green{background:var(--green);color:var(--white)}
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:25px;margin-bottom:35px}
+.page-number{position:absolute;right:5%;bottom:25px;font-family:var(--heading);font-size:17px;color:var(--red);letter-spacing:2px}
+.kicker{display:inline-block;padding:7px 13px;background:var(--red);color:#fff;font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.navbar{position:fixed;z-index:1000;top:0;left:0;width:100%;background:rgba(17,19,17,.97);color:#fff;border-bottom:2px solid var(--red)}
+.nav-inner{width:min(1160px,90%);margin:auto;min-height:65px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:var(--heading);font-size:22px;font-weight:700;letter-spacing:1px}.brand span{color:var(--red)}
+.nav-links{display:flex;gap:18px;align-items:center}
+.nav-links a{font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#ddd}
+.nav-links a:hover{color:#65c78f}
+.menu-toggle{display:none;background:none;border:0;color:#fff;font-size:26px;cursor:pointer}
+.cover{min-height:100vh;background:var(--black);color:#fff;display:flex;align-items:center;position:relative;overflow:hidden;padding:110px 0 65px}
+.cover:before,.cover:after{content:"";position:absolute;border-radius:50%;filter:blur(130px);pointer-events:none}
+.cover:before{width:570px;height:570px;background:var(--red);opacity:.24;right:-190px;top:40px}
+.cover:after{width:340px;height:340px;background:var(--green);opacity:.17;left:-100px;bottom:-100px}
+.cover-content{position:relative;z-index:2;width:min(1160px,90%);margin:auto}
+.cover h1{font-family:var(--heading);font-size:clamp(76px,14vw,165px);line-height:.82;letter-spacing:-5px;text-transform:uppercase;margin:32px 0}
+.cover h1 span{color:var(--green)}
+.cover-subtitle{max-width:530px;color:#c5c7c2;font-size:16px;margin-bottom:35px}
+.cover-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-top:1px solid #444;padding-top:22px}
+.cover-name{font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.cover-image{width:185px;height:125px;object-fit:cover;border:5px solid #fff;transform:rotate(3deg)}
+.cover-number{font-family:var(--heading);font-size:45px;color:var(--red)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.image-panel{width:100%;height:390px;object-fit:cover;background:#ddd}
+.welcome h2,.large-heading{font-family:var(--heading);font-size:clamp(44px,6vw,76px);line-height:.92;text-transform:uppercase;margin:18px 0}
+.body-copy{font-size:13px;color:#62665f;margin:0 0 14px}
+.signature{font-family:var(--editorial);font-size:24px;color:var(--green);margin-top:22px}
+.profile-frame{padding:14px;background:var(--red)}
+.profile-frame img{width:100%;height:410px;object-fit:cover;background:#ddd}
+.profile-caption{padding:15px 5px 3px;color:#fff}
+.profile-caption strong{display:block;font-family:var(--heading);font-size:24px;text-transform:uppercase}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}
+.stat{background:#fff;padding:15px 12px;border-bottom:4px solid var(--green)}
+.stat strong{display:block;font-family:var(--heading);font-size:27px}.stat span{font-size:9px;color:var(--muted);font-weight:800;text-transform:uppercase}
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.info-card{padding:24px;background:#fff;border-top:4px solid var(--green);min-height:170px}
+.info-card.dark{background:#1c201c;color:#fff}
+.info-card .num{font-family:var(--heading);font-size:32px;color:var(--red)}
+.info-card h3{font-family:var(--heading);font-size:21px;text-transform:uppercase;margin:8px 0}
+.info-card p{font-size:11px;color:#737770}
+.info-card.dark p{color:#b9beb8}
+.split-feature{display:grid;grid-template-columns:.85fr 1.15fr;gap:35px;align-items:center}
+.feature-image{width:100%;height:370px;object-fit:cover;background:#ddd}
+.tag-list{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}
+.tag-list span{background:#fff;padding:7px 10px;font-size:9px;font-weight:700;color:#555}
+.page-dark .tag-list span{background:#303530;color:#e7e7e7}
+.project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.project-card{background:var(--paper);overflow:hidden;border-bottom:4px solid var(--green);break-inside:avoid}
+.project-card.hidden{display:none}
+.project-image{height:205px;position:relative;background:#ddd;overflow:hidden;cursor:zoom-in}
+.project-image img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.project-card:hover .project-image img{transform:scale(1.04)}
+.project-index{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;padding:6px 11px;font-family:var(--heading);font-size:18px}
+.project-info{padding:18px}
+.category{font-size:9px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--green)}
+.project-info h3{font-family:var(--heading);font-size:25px;text-transform:uppercase;margin:5px 0}
+.project-info p{font-size:11px;color:#666;margin-bottom:12px}
+.project-link{display:inline-block;background:var(--black);color:#fff;padding:9px 13px;font-size:9px;font-weight:800;text-transform:uppercase}
+.project-link:hover{background:var(--green)}
+.project-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.gallery-link{border:0;background:none;color:var(--red);font-size:9px;font-weight:800;text-transform:uppercase;cursor:pointer}
+.filters{display:flex;gap:7px;flex-wrap:wrap}
+.filter-btn{border:1px solid #ddd;background:#fff;padding:8px 12px;font-size:9px;text-transform:uppercase;font-weight:800;cursor:pointer}
+.filter-btn.active,.filter-btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.gallery-item{height:210px;background:#ccc;overflow:hidden;cursor:zoom-in}
+.gallery-item:nth-child(3n+2){margin-top:24px}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.gallery-item:hover img{transform:scale(1.06)}
+.case-study{display:grid;grid-template-columns:145px 1fr;gap:20px;padding:20px 0;border-top:1px solid var(--line)}
+.case-study .case-no{font-family:var(--heading);font-size:40px;color:var(--red)}
+.case-study h3{font-family:var(--heading);font-size:23px;text-transform:uppercase}
+.case-study p{font-size:11px;color:#666;margin-top:6px}
+.case-label{font-size:9px;color:var(--green);font-weight:800;text-transform:uppercase;letter-spacing:1.4px}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);margin-top:38px;border-top:1px solid var(--line)}
+.process-item{padding:22px 17px;border-right:1px solid var(--line)}
+.process-item strong{font-family:var(--heading);font-size:42px;color:var(--red)}
+.process-item h3{font-family:var(--heading);font-size:20px;text-transform:uppercase;margin:7px 0}
+.process-item p{font-size:10px;color:var(--muted)}
+.tools-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:30px}
+.tool{padding:15px 10px;border:1px solid rgba(255,255,255,.35);font-size:11px;font-weight:700;text-align:center}
+.timeline-columns{display:grid;grid-template-columns:1fr 1fr;gap:45px;margin-top:35px}
+.timeline{border-left:2px solid var(--green);padding-left:23px}
+.timeline-item{position:relative;padding-bottom:22px}
+.timeline-item:before{content:"";position:absolute;left:-30px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--red)}
+.timeline-item small{font-size:9px;color:var(--green);font-weight:800;letter-spacing:1px}
+.timeline-item h3{font-family:var(--heading);font-size:20px;text-transform:uppercase;margin:4px 0}
+.timeline-item p{font-size:11px;color:#686b66}
+.education-row{display:grid;grid-template-columns:125px 1fr;gap:22px;padding:17px 0;border-bottom:1px solid var(--line)}
+.education-row strong{font-family:var(--heading);font-size:20px;color:var(--green)}
+.education-row h3{font-size:13px}.education-row p{font-size:10px;color:var(--muted)}
+.capability-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:25px}
+.capability{background:#fff;padding:16px;border-left:4px solid var(--green)}
+.capability h3{font-family:var(--heading);font-size:18px;text-transform:uppercase}
+.capability p{font-size:10px;color:#666;margin-top:5px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.contact h2{font-family:var(--heading);font-size:clamp(55px,8vw,100px);line-height:.88;text-transform:uppercase;margin:18px 0}
+.contact-copy{font-size:12px;color:#b8bdb6;max-width:450px}
+.contact-details{border-top:1px solid #444;margin-top:25px}
+.contact-item{padding:12px 0;border-bottom:1px solid #444}
+.contact-item small{display:block;color:#65bd8d;font-size:9px;text-transform:uppercase;letter-spacing:1.7px}
+.contact-item a,.contact-item span{font-size:12px;overflow-wrap:anywhere}
+.contact-art{background:var(--red);padding:30px}
+.contact-art h3{font-family:var(--heading);font-size:43px;line-height:.98;text-transform:uppercase}
+.contact-art p{font-size:11px;margin-top:16px}
+.footer{background:#090b09;color:#aaa;padding:18px 5%;display:flex;justify-content:space-between;gap:15px;font-size:9px}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:2000;display:none;justify-content:center;align-items:center;padding:25px}
+.lightbox.open{display:flex}
+.lightbox img{max-height:86vh;max-width:90vw;object-fit:contain}
+.lightbox-close{position:absolute;top:15px;right:25px;color:#fff;font-size:40px;border:0;background:none;cursor:pointer}
+.pdf-button{position:fixed;right:20px;bottom:20px;z-index:900;background:var(--red);color:#fff;border:0;padding:13px 17px;font-size:10px;font-weight:800;text-transform:uppercase;box-shadow:0 4px 18px #0003;cursor:pointer}
+.pdf-button:hover{background:var(--green)}
+@media(max-width:900px){
+ .nav-links{display:none;position:absolute;top:65px;left:0;width:100%;padding:22px;background:var(--black);flex-direction:column;align-items:flex-start}
+ .nav-links.open{display:flex}.menu-toggle{display:block}
+ .two-col,.split-feature,.contact-grid{grid-template-columns:1fr}
+ .card-grid{grid-template-columns:repeat(2,1fr)}
+ .tools-grid{grid-template-columns:repeat(3,1fr)}
+ .page-head{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:600px){
+ .page{padding:90px 0;min-height:auto}
+ .cover{min-height:100vh}
+ .cover h1{letter-spacing:-2px}
+ .cover-bottom{align-items:flex-start;flex-direction:column}
+ .cover-image{width:145px;height:100px}
+ .card-grid,.project-grid,.gallery-grid,.process-grid,.timeline-columns,.capability-list{grid-template-columns:1fr}
+ .gallery-item:nth-child(3n+2){margin-top:0}
+ .tools-grid{grid-template-columns:repeat(2,1fr)}
+ .stats{grid-template-columns:1fr}
+ .case-study{grid-template-columns:60px 1fr}
+ .education-row{grid-template-columns:1fr;gap:3px}
+ .footer{flex-direction:column}
+ .pdf-button{right:12px;bottom:12px}
+}
+@page{size:A4 landscape;margin:0}
+@media print{
+ html,body{width:297mm;background:#fff!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body{font-size:10pt}
+ .navbar,.menu-toggle,.filters,.gallery-link,.lightbox,.pdf-button,.footer{display:none!important}
+ .page,.cover{width:297mm;height:210mm;min-height:210mm;max-height:210mm;padding:15mm 17mm;overflow:hidden;break-after:page;page-break-after:always}
+ .cover{display:flex;padding:20mm 17mm}
+ .container,.cover-content{width:100%;max-width:none}
+ .page-number{right:17mm;bottom:8mm}
+ .section-title{font-size:38pt}
+ .section-intro,.body-copy{font-size:9pt}
+ .two-col{gap:12mm}
+ .image-panel{height:125mm}
+ .profile-frame img{height:118mm}
+ .card-grid{grid-template-columns:repeat(3,1fr);gap:5mm}
+ .info-card{min-height:0;padding:6mm}
+ .project-grid{grid-template-columns:repeat(2,1fr);gap:5mm}
+ .project-card.hidden{display:block!important}
+ .project-image{height:42mm}
+ .project-info{padding:4mm}
+ .project-info h3{font-size:17pt}
+ .project-info p{font-size:7.5pt}
+ .project-link{display:none}
+ .gallery-grid{grid-template-columns:repeat(3,1fr);gap:4mm}
+ .gallery-item{height:43mm}
+ .gallery-item:nth-child(3n+2){margin-top:0}
+ .feature-image{height:112mm}
+ .case-study{padding:4mm 0;grid-template-columns:25mm 1fr}
+ .case-study .case-no{font-size:27pt}
+ .case-study h3{font-size:16pt}
+ .case-study p{font-size:8pt}
+ .process-grid{grid-template-columns:repeat(4,1fr)}
+ .process-item{padding:5mm 4mm}
+ .tools-grid{grid-template-columns:repeat(4,1fr);gap:3mm}
+ .tool{padding:4mm;font-size:8pt}
+ .timeline-columns{gap:10mm}
+ .timeline-item{padding-bottom:4mm}
+ .timeline-item h3{font-size:15pt}
+ .timeline-item p{font-size:8pt}
+ .education-row{padding:4mm 0}
+ .capability-list{gap:4mm}
+ .capability{padding:4mm}
+ .contact-grid{gap:12mm}
+ .contact-art{padding:10mm}
+ a{color:inherit!important}
+ .footer{display:none!important;break-before:avoid}
+ #contact{break-after:auto!important;page-break-after:auto!important}
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+ <div class="nav-inner">
+  <a href="#home" class="brand">EMMANZ <span>KAY.</span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+  <div class="nav-links" id="navLinks">
+   <a href="#home">Home</a><a href="#profile">Profile</a><a href="#design">Design</a>
+   <a href="#ai">AI Creativity</a><a href="#web">Web</a><a href="#systems">Systems</a>
+   <a href="#gallery">Gallery</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+  </div>
+ </div>
+</nav>
+
+<button class="pdf-button" onclick="downloadPortfolioPDF()">Print / Save PDF</button>
+
+<!-- PAGE 01 -->
+<header class="cover" id="home">
+ <div class="cover-content">
+  <span class="kicker">Personal & Professional Portfolio · 2026</span>
+  <h1>PORT<br>FOL<span>IO.</span></h1>
+  <p class="cover-subtitle">Graphic Design. AI Creativity. Web Development.<br>Transforming ideas into meaningful visual and digital experiences.</p>
+  <div class="cover-bottom">
+   <div><p class="cover-name">Emmanuel Simiyu</p><p class="eyebrow">Emmanz Kay · Uganda</p></div>
+   <img class="cover-image" src="assets/images/ekg-branding.jpg" alt="Emmanz Kay brand identity">
+   <div class="cover-number">01—16</div>
+  </div>
+ </div>
+</header>
+
+<!-- PAGE 02 -->
+<section class="page page-white">
+ <div class="container two-col">
+  <div>
+   <span class="eyebrow">01 / Welcome</span>
+   <h2 class="large-heading">Ideas into<br><span class="red-text">impact.</span></h2>
+   <div class="red-line"></div>
+   <p class="body-copy">Welcome to my professional portfolio. I am Emmanuel Simiyu, professionally known as Emmanz Kay — a creative professional and technology enthusiast working across graphic design, AI-assisted creativity and web development.</p>
+   <p class="body-copy">My work brings together visual communication, digital tools and practical problem-solving. I create designs, websites and web-based solutions intended to communicate clearly and respond to real needs in education, business and community settings.</p>
+   <p class="body-copy">The following pages present selected work, projects, capabilities and experience. Project descriptions focus on my design and development contributions and avoid unsupported performance claims.</p>
+   <p class="signature">Emmanuel Simiyu</p><span class="eyebrow">Designer · Developer · Creator</span>
+  </div>
+  <img class="image-panel" src="assets/images/ekg-flyers.jpeg" alt="Selected Emmanz Kay graphic design work">
+ </div>
+ <span class="page-number">02 / 16</span>
+</section>
+
+<!-- PAGE 03 -->
+<section class="page page-paper" id="profile">
+ <div class="container two-col">
+  <div class="profile-frame">
+   <img src="assets/images/profile.png" alt="Portrait of Emmanuel Simiyu">
+   <div class="profile-caption"><strong>Emmanuel Simiyu</strong><span>Emmanz Kay</span></div>
+  </div>
+  <div>
+   <span class="eyebrow">02 / Professional profile</span>
+   <h2 class="section-title">Creative mind.<br><span class="green-text">Technical drive.</span></h2>
+   <h3 style="font-family:var(--editorial);font-size:23px;margin:14px 0">Who I am</h3>
+   <p class="body-copy">I am a Ugandan graduate in Education, specialising in Computer Studies and Mathematics, from Busitema University. My practical interests span visual design, web development, digital systems, educational technology and the creative use of artificial intelligence.</p>
+   <p class="body-copy">I approach assignments with attention to usability, clear communication, visual consistency and the needs of the intended audience. My experience also includes teaching, student leadership, mentorship and ICT-related support.</p>
+   <p class="body-copy">I founded and served as President of the Busitema University Computing Students’ Association (BUCoSA), supporting student engagement in technology, learning and collaboration.</p>
+   <div class="stats">
+    <div class="stat"><strong>01</strong><span>Visual creativity</span></div>
+    <div class="stat"><strong>02</strong><span>Digital solutions</span></div>
+    <div class="stat"><strong>03</strong><span>Education & service</span></div>
+   </div>
+  </div>
+ </div>
+ <span class="page-number">03 / 16</span>
+</section>
+
+<!-- PAGE 04 -->
+<section class="page page-dark" id="design">
+ <div class="container">
+  <div class="page-head"><div><span class="eyebrow">03 / Core discipline one</span><h2 class="section-title">Graphic <span class="green-text">design.</span></h2></div>
+   <p class="section-intro" style="color:#b8bdb6">Visual communication that gives information structure, identity and clarity.</p></div>
+  <div class="split-feature">
+   <img class="feature-image" src="assets/images/ekg-flyers.jpg" alt="Promotional flyer designs by Emmanz Kay">
+   <div>
+    <h3 style="font-family:var(--heading);font-size:29px;text-transform:uppercase">Design with purpose</h3>
+    <p class="body-copy" style="color:#c4c8c2">My graphic design work covers promotional communication, event materials, educational graphics and brand-related visuals. I focus on hierarchy, legibility, composition, colour use and consistency across formats.</p>
+    <div class="tag-list"><span>Flyers & Posters</span><span>Social Media Graphics</span><span>Certificates</span><span>Brand Collateral</span><span>Promotional Layouts</span><span>Digital Communication</span></div>
+    <p class="body-copy" style="color:#c4c8c2">I use Adobe design applications and other creative tools to develop artwork for digital and print communication. Each design is adapted to its purpose, audience and delivery format.</p>
+   </div>
+  </div>
+  <div class="card-grid" style="margin-top:25px">
+   <article class="info-card dark"><span class="num">01</span><h3>Communication</h3><p>Presenting information in a clear, engaging and accessible visual format.</p></article>
+   <article class="info-card dark"><span class="num">02</span><h3>Consistency</h3><p>Applying coherent colours, typography and visual elements across materials.</p></article>
+   <article class="info-card dark"><span class="num">03</span><h3>Adaptability</h3><p>Preparing designs for social media, presentations and print applications.</p></article>
+  </div>
+ </div><span class="page-number">04 / 16</span>
+</section>
+
+<!-- PAGE 05 -->
+<section class="page page-white">
+ <div class="container">
+  <span class="eyebrow">04 / Brand identity & visual systems</span>
+  <h2 class="section-title">Building a <span class="red-text">brand.</span></h2>
+  <p class="section-intro">A brand is more than a logo. It is the consistent visual language through which an organisation or service presents itself.</p>
+  <div class="two-col" style="margin-top:35px">
+   <img class="image-panel" src="assets/images/ekg-branding.jpg" alt="Emmanz Kay Graphics identity">
+   <div>
+    <h3 style="font-family:var(--heading);font-size:28px;text-transform:uppercase">Emmanz Kay Graphics</h3>
+    <p class="body-copy">Emmanz Kay Graphics is my creative identity for graphic design and related digital services. Its communication direction uses a recognisable visual language built around red, green, black and white.</p>
+    <p class="body-copy">The brand communicates creative energy, practical service delivery and a commitment to transforming ideas into visual outputs. Its identity is applied across promotional materials and online presentation.</p>
+    <div class="tag-list"><span>Visual Identity</span><span>Colour Direction</span><span>Typography</span><span>Brand Applications</span></div>
+    <p class="body-copy"><strong>Brand slogan:</strong> Transforming Ideas into Stunning Graphics.</p>
+   </div>
+  </div>
+  <div class="card-grid" style="margin-top:25px">
+   <article class="info-card"><span class="num">01</span><h3>Identity</h3><p>Establishing recognisable visual elements for a creative service brand.</p></article>
+   <article class="info-card"><span class="num">02</span><h3>Application</h3><p>Carrying the identity into promotional designs and digital touchpoints.</p></article>
+   <article class="info-card"><span class="num">03</span><h3>Consistency</h3><p>Maintaining a unified visual direction across brand communications.</p></article>
+  </div>
+ </div><span class="page-number">05 / 16</span>
+</section>
+
+<!-- PAGE 06 -->
+<section class="page page-paper" id="ai">
+ <div class="container">
+  <span class="eyebrow">05 / Core discipline two</span>
+  <h2 class="section-title">AI-assisted <span class="green-text">creativity.</span></h2>
+  <p class="section-intro">Using artificial intelligence as a creative aid for ideation, visual exploration, content development and more efficient digital workflows.</p>
+  <div class="split-feature" style="margin-top:35px">
+   <img class="feature-image" src="assets/images/academy-cover.jpg" alt="Creative visual for Emmanz Kay Tech Academy">
+   <div>
+    <h3 style="font-family:var(--heading);font-size:28px;text-transform:uppercase">Human direction. AI assistance.</h3>
+    <p class="body-copy">I explore AI tools to support creative and development tasks. These tools can assist with generating initial concepts, exploring visual directions, drafting content, planning layouts and accelerating parts of a workflow.</p>
+    <p class="body-copy">The intended outcome is not to replace design judgement or technical review. I remain responsible for selecting, refining and adapting outputs to the brief, audience and project requirements.</p>
+    <div class="tag-list"><span>Prompting</span><span>Creative Ideation</span><span>AI Image Exploration</span><span>Content Assistance</span><span>Workflow Support</span></div>
+   </div>
+  </div>
+  <div class="card-grid" style="margin-top:25px">
+   <article class="info-card"><span class="num">01</span><h3>Explore</h3><p>Use prompts to investigate concepts, references and alternative creative directions.</p></article>
+   <article class="info-card"><span class="num">02</span><h3>Develop</h3><p>Use AI assistance to support drafts, visual concepts and content structures.</p></article>
+   <article class="info-card"><span class="num">03</span><h3>Refine</h3><p>Review, edit and adapt outputs for quality, accuracy and project relevance.</p></article>
+  </div>
+ </div><span class="page-number">06 / 16</span>
+</section>
+
+<!-- PAGE 07 -->
+<section class="page page-white">
+ <div class="container">
+  <span class="eyebrow">06 / AI creativity in practice</span>
+  <h2 class="section-title">A practical <span class="red-text">workflow.</span></h2>
+  <p class="section-intro">Examples of where AI tools fit within my creative and digital work. The tools are used as assistants, with human review at each important stage.</p>
+  <div class="process-grid">
+   <article class="process-item"><strong>01</strong><h3>Brief</h3><p>Define the audience, objective, format and constraints before prompting.</p></article>
+   <article class="process-item"><strong>02</strong><h3>Explore</h3><p>Generate ideas, draft content and investigate possible visual directions.</p></article>
+   <article class="process-item"><strong>03</strong><h3>Produce</h3><p>Bring selected concepts into design or development tools for refinement.</p></article>
+   <article class="process-item"><strong>04</strong><h3>Review</h3><p>Check accuracy, usability, originality, consistency and suitability.</p></article>
+  </div>
+  <div class="two-col" style="margin-top:40px;align-items:start">
+   <div><h3 style="font-family:var(--heading);font-size:25px;text-transform:uppercase">Creative applications</h3>
+    <p class="body-copy">AI-assisted ideation for promotional graphics; exploring alternative compositions and visual themes; drafting descriptions and learning materials; and supporting the early planning of web interfaces.</p></div>
+   <div><h3 style="font-family:var(--heading);font-size:25px;text-transform:uppercase">Responsible use</h3>
+    <p class="body-copy">AI-generated material requires human review. I consider factual accuracy, copyright, privacy, representation and the intended use of each output before incorporating it into a finished project.</p></div>
+  </div>
+  <div class="tag-list" style="margin-top:25px"><span>ChatGPT</span><span>Google Gemini</span><span>Claude</span><span>DeepSeek</span><span>AI image-generation tools</span><span>AI website builders</span></div>
+ </div><span class="page-number">07 / 16</span>
+</section>
+
+<!-- PAGE 08 -->
+<section class="page page-dark" id="web">
+ <div class="container">
+  <span class="eyebrow">07 / Core discipline three</span>
+  <h2 class="section-title">Web design & <span class="green-text">development.</span></h2>
+  <p class="section-intro" style="color:#b8bdb6">Designing and building responsive websites and web experiences for institutions, initiatives and digital services.</p>
+  <div class="split-feature" style="margin-top:35px">
+   <img class="feature-image" src="assets/images/triumphant-aces.jpg" alt="Triumphant Aces School website">
+   <div>
+    <h3 style="font-family:var(--heading);font-size:28px;text-transform:uppercase">From interface to implementation</h3>
+    <p class="body-copy" style="color:#c4c8c2">My web work combines page structure, visual presentation, responsive layouts and functional implementation. I have worked on school, community, business and personal-brand websites.</p>
+    <p class="body-copy" style="color:#c4c8c2">My development toolkit includes HTML, CSS, JavaScript, PHP and database technologies, alongside content management systems and modern front-end frameworks.</p>
+    <div class="tag-list"><span>Responsive Layouts</span><span>HTML / CSS</span><span>JavaScript</span><span>PHP</span><span>MySQL</span><span>WordPress</span></div>
+   </div>
+  </div>
+  <div class="card-grid" style="margin-top:25px">
+   <article class="info-card dark"><span class="num">01</span><h3>Web presence</h3><p>Institutional and organisational websites that communicate essential information.</p></article>
+   <article class="info-card dark"><span class="num">02</span><h3>Responsive UI</h3><p>Layouts designed to work across common desktop, tablet and mobile screen sizes.</p></article>
+   <article class="info-card dark"><span class="num">03</span><h3>Implementation</h3><p>Functional front-end and back-end features appropriate to project requirements.</p></article>
+  </div>
+ </div><span class="page-number">08 / 16</span>
+</section>
+
+<!-- PAGE 09 -->
+<section class="page page-white" id="systems">
+ <div class="container">
+  <span class="eyebrow">08 / Web applications & systems</span>
+  <h2 class="section-title">Digital <span class="red-text">systems.</span></h2>
+  <p class="section-intro">Application interfaces and web-based systems designed to support practical administrative, educational and service workflows.</p>
+  <div class="project-grid" style="margin-top:28px">
+   <article class="project-card"><div class="project-image" data-lightbox><img src="assets/images/ivote-home.jpg" alt="LIS iVote application"><span class="project-index">01</span></div><div class="project-info"><span class="category">Digital voting</span><h3>LIS iVote</h3><p>Designed and developed an electronic voting application for Libra International School to support digital student election processes.</p><div class="tag-list"><span>UI Design</span><span>Development</span><span>Voting workflow</span></div><a class="project-link" href="https://libra.rf.gd/ivote-1" target="_blank" rel="noopener">Visit project ↗</a></div></article>
+   <article class="project-card"><div class="project-image" data-lightbox><img src="assets/images/admissions-home.jpg" alt="Libra International School admissions"><span class="project-index">02</span></div><div class="project-info"><span class="category">Admissions</span><h3>LIS Admissions</h3><p>Designed and developed an online admissions platform to support digital school application and admissions processes.</p><div class="tag-list"><span>UI Design</span><span>Development</span><span>Education</span></div><a class="project-link" href="https://apply.lis.ac.ug/" target="_blank" rel="noopener">Visit project ↗</a></div></article>
+   <article class="project-card"><div class="project-image" data-lightbox><img src="assets/images/gadgets-home.jpg" alt="LIS Gadgets platform"><span class="project-index">03</span></div><div class="project-info"><span class="category">Digital commerce</span><h3>LIS Gadgets</h3><p>Designed and developed a product-focused digital platform with product presentation and an organised online shopping experience.</p><div class="tag-list"><span>Interface Design</span><span>Development</span><span>Products</span></div><a class="project-link" href="https://lis.rf.gd/gadgets" target="_blank" rel="noopener">Visit project ↗</a></div></article>
+   <article class="project-card"><div class="project-image" data-lightbox><img src="assets/images/ekss-dashboard.jpg" alt="EKSS Smart School interface"><span class="project-index">04</span></div><div class="project-info"><span class="category">School management</span><h3>EKSS Smart School</h3><p>A school management system designed around student records, admissions, staff, fees, attendance, assessment and school administration.</p><div class="tag-list"><span>System Design</span><span>PHP / MySQL</span><span>Education technology</span></div><a class="project-link" href="https://portal.triumphantaceschool.com" target="_blank" rel="noopener">View system ↗</a></div></article>
+  </div>
+ </div><span class="page-number">09 / 16</span>
+</section>
+
+<!-- PAGE 10 -->
+<section class="page page-paper">
+ <div class="container">
+  <span class="eyebrow">09 / Digital products & education technology</span>
+  <h2 class="section-title">Learning through <span class="green-text">technology.</span></h2>
+  <div class="two-col" style="margin-top:30px">
+   <img class="image-panel" src="assets/images/academy-cover.jpg" alt="Emmanz Kay Tech Academy">
+   <div>
+    <span class="category">Digital learning platform</span>
+    <h3 style="font-family:var(--heading);font-size:30px;text-transform:uppercase;margin:8px 0">Emmanz Kay Tech Academy</h3>
+    <p class="body-copy">A digital training and programme application platform developed to present technology learning opportunities, receive applications and manage training cohorts.</p>
+    <p class="body-copy">The programme model organises learning around categories, programmes, cohorts, applications, bookings and payment verification. It supports practical short courses in areas such as AI, graphic design and website creation.</p>
+    <div class="tag-list"><span>Platform Design</span><span>PHP</span><span>MySQL</span><span>Programme Management</span></div>
+    <a class="project-link" href="https://emmanz-portfolio.page.gd/emmanz-academy/" target="_blank" rel="noopener">Visit academy ↗</a>
+   </div>
+  </div>
+  <div class="two-col" style="margin-top:30px">
+   <div><h3 style="font-family:var(--heading);font-size:24px;text-transform:uppercase">Learning-focused thinking</h3><p class="body-copy">My education background informs my interest in digital learning, accessible information and technology that supports teaching, administration and skills development.</p></div>
+   <div><h3 style="font-family:var(--heading);font-size:24px;text-transform:uppercase">Other education work</h3><p class="body-copy">My portfolio also includes school websites and systems, including Triumphant Aces School and education-focused projects for Libra International School.</p><a class="project-link" href="https://portal.triumphantaceschool.com" target="_blank" rel="noopener">Explore school portal ↗</a></div>
+  </div>
+ </div><span class="page-number">10 / 16</span>
+</section>
+
+<!-- PAGE 11 -->
+<section class="page page-white">
+ <div class="container">
+  <span class="eyebrow">10 / Selected project case studies</span>
+  <h2 class="section-title">The work <span class="red-text">in context.</span></h2>
+  <p class="section-intro">A closer look at selected projects, the purpose they serve and my contribution to their design and development.</p>
+  <div style="margin-top:25px">
+   <article class="case-study"><div class="case-no">01</div><div><span class="case-label">Education technology · Design + development</span><h3>Emmanz Kay Tech Academy</h3><p><strong>Purpose:</strong> Provide a structured online route for discovering programmes and applying to training cohorts. <strong>Contribution:</strong> Platform design and development, programme structure and application workflow. <strong>Focus:</strong> Clear programme information and manageable learner registration steps.</p></div></article>
+   <article class="case-study"><div class="case-no">02</div><div><span class="case-label">School application · Design + development</span><h3>LIS iVote</h3><p><strong>Purpose:</strong> Support student election activities through a digital voting interface. <strong>Contribution:</strong> Application interface design and development. <strong>Focus:</strong> A straightforward digital election experience for the school context.</p></div></article>
+   <article class="case-study"><div class="case-no">03</div><div><span class="case-label">School administration · Design + development</span><h3>Libra International School Admissions</h3><p><strong>Purpose:</strong> Move school application and admissions steps into an online platform. <strong>Contribution:</strong> Design and development of the admissions platform. <strong>Focus:</strong> Organised presentation of information and application processes.</p></div></article>
+   <article class="case-study"><div class="case-no">04</div><div><span class="case-label">Digital commerce · Design + development</span><h3>LIS Gadgets</h3><p><strong>Purpose:</strong> Present gadgets and products through a dedicated digital platform. <strong>Contribution:</strong> Interface design and web development. <strong>Focus:</strong> Product presentation and an organised browsing experience.</p></div></article>
+  </div>
+ </div><span class="page-number">11 / 16</span>
+</section>
+
+<!-- PAGE 12 -->
+<section class="page page-paper" id="gallery">
+ <div class="container">
+  <div class="page-head"><div><span class="eyebrow">11 / Selected creative gallery</span><h2 class="section-title">Visual <span class="red-text">stories.</span></h2><p class="section-intro">A visual selection of original design work and project interfaces. Select an image to enlarge it.</p></div></div>
+  <div class="gallery-grid">
+   <div class="gallery-item" data-lightbox><img src="assets/images/ekg-flyers.jpg" alt="Emmanz Kay promotional flyer designs"></div>
+   <div class="gallery-item" data-lightbox><img src="assets/images/ekg-branding.jpg" alt="Emmanz Kay brand identity"></div>
+   <div class="gallery-item" data-lightbox><img src="assets/images/academy-cover.jpg" alt="Tech Academy creative design"></div>
+   <div class="gallery-item" data-lightbox><img src="assets/images/ivote-home.jpg" alt="LIS iVote interface"></div>
+   <div class="gallery-item" data-lightbox><img src="assets/images/gadgets-products.jpg" alt="LIS Gadgets product interface"></div>
+   <div class="gallery-item" data-lightbox><img src="assets/images/triumphant-aces.jpg" alt="Triumphant Aces School website"></div>
+   <div class="gallery-item" data-lightbox><img src="assets/images/admissions-dashboard.jpg" alt="Admissions platform interface"></div>
+   <div class="gallery-item" data-lightbox><img src="assets/images/ekss-dashboard.jpg" alt="EKSS Smart School dashboard"></div>
+   <div class="gallery-item" data-lightbox><img src="assets/images/academy-programmes.jpg" alt="Tech Academy programme display"></div>
+  </div>
+  <p class="body-copy" style="margin-top:20px">Gallery note: replace the sample asset paths with the final, original project screenshots and exported design images before publishing or printing. Use clear, high-resolution images and ensure that each image represents the named project.</p>
+ </div><span class="page-number">12 / 16</span>
+</section>
+
+<!-- PAGE 13 -->
+<section class="page page-white">
+ <div class="container">
+  <span class="eyebrow">12 / How I work</span>
+  <h2 class="section-title">From brief to <span class="green-text">delivery.</span></h2>
+  <p class="section-intro">A structured approach helps keep creative and technical projects focused, usable and aligned with their intended purpose.</p>
+  <div class="process-grid">
+   <article class="process-item"><strong>01</strong><h3>Understand</h3><p>Clarify the problem, audience, objectives, content and delivery requirements.</p></article>
+   <article class="process-item"><strong>02</strong><h3>Plan</h3><p>Organise the content, user journey, design direction and technical approach.</p></article>
+   <article class="process-item"><strong>03</strong><h3>Create</h3><p>Design visual assets or build the website and application components.</p></article>
+   <article class="process-item"><strong>04</strong><h3>Review</h3><p>Test, refine and check the output for clarity, consistency and functionality.</p></article>
+  </div>
+  <div class="two-col" style="margin-top:42px;align-items:start">
+   <div><h3 style="font-family:var(--heading);font-size:26px;text-transform:uppercase">For design projects</h3><p class="body-copy">I consider the communication objective, audience, message hierarchy, format, visual references and brand direction before preparing and refining artwork.</p></div>
+   <div><h3 style="font-family:var(--heading);font-size:26px;text-transform:uppercase">For development projects</h3><p class="body-copy">I consider the required features, page structure, user interactions, data needs, responsiveness and testing requirements before refining the implementation.</p></div>
+  </div>
+ </div><span class="page-number">13 / 16</span>
+</section>
+
+<!-- PAGE 14 -->
+<section class="page page-green">
+ <div class="container">
+  <span class="eyebrow" style="color:#d9f4e3">13 / Creative & technical toolkit</span>
+  <h2 class="section-title">Tools of <span style="color:#d9f4e3">creation.</span></h2>
+  <p class="section-intro" style="color:#e1eee5">Applications, languages and platforms I use or have explored across design, development, education and AI-assisted workflows.</p>
+  <div class="tools-grid">
+   <div class="tool">Adobe Photoshop</div><div class="tool">Adobe Illustrator</div><div class="tool">Adobe Creative Cloud</div><div class="tool">Canva</div>
+   <div class="tool">HTML5</div><div class="tool">CSS3</div><div class="tool">JavaScript</div><div class="tool">PHP</div>
+   <div class="tool">Python</div><div class="tool">MySQL</div><div class="tool">SQLite</div><div class="tool">Bootstrap</div>
+   <div class="tool">Tailwind CSS</div><div class="tool">WordPress</div><div class="tool">GitHub</div><div class="tool">VS Code</div>
+   <div class="tool">XAMPP</div><div class="tool">Jupyter Notebook</div><div class="tool">Pandas</div><div class="tool">Scikit-learn</div>
+   <div class="tool">ChatGPT</div><div class="tool">Google Gemini</div><div class="tool">Claude</div><div class="tool">DeepSeek</div>
+   <div class="tool">Antigravity</div><div class="tool">AI Website Builders</div><div class="tool">AI Image Tools</div><div class="tool">Camtasia</div>
+  </div>
+  <p style="font-size:10px;color:#e1eee5;margin-top:20px">My experience varies by tool and task. Some technologies are used regularly, while others are part of ongoing learning and exploration.</p>
+ </div><span class="page-number">14 / 16</span>
+</section>
+
+<!-- PAGE 15 -->
+<section class="page page-paper" id="experience">
+ <div class="container">
+  <span class="eyebrow">14 / Experience, leadership & education</span>
+  <h2 class="section-title">Experience with <span class="red-text">purpose.</span></h2>
+  <div class="timeline-columns">
+   <div>
+    <h3 style="font-family:var(--heading);margin-bottom:20px">PROFESSIONAL EXPERIENCE</h3>
+    <div class="timeline">
+     <div class="timeline-item"><small>JUNE 2026 – PRESENT</small><h3>Libra International School</h3><p>ICT and Mathematics Teacher; dormitory master/warden; school system administrator, with additional graphic design and IT support responsibilities.</p></div>
+     <div class="timeline-item"><small>APRIL 2024 – PRESENT</small><h3>Busitema University · DIA</h3><p>Volunteer Graphic Designer supporting communication and visual design requirements.</p></div>
+     <div class="timeline-item"><small>2025</small><h3>Busiu Secondary School</h3><p>Teacher trainee in ICT and Mathematics.</p></div>
+     <div class="timeline-item"><small>2026</small><h3>Town View Secondary School</h3><p>Volunteer ICT Teacher.</p></div>
+     <div class="timeline-item"><small>2023 – 2024</small><h3>Likana Safaris Uganda</h3><p>Graphic Designer.</p></div>
+    </div>
+   </div>
+   <div>
+    <h3 style="font-family:var(--heading);margin-bottom:20px">LEADERSHIP & SERVICE</h3>
+    <div class="timeline">
+     <div class="timeline-item"><small>MARCH 2025 – APRIL 2026</small><h3>BUCoSA Founder & President</h3><p>Founded and led Busitema University Computing Students’ Association, supporting student learning, collaboration and technology engagement.</p></div>
+     <div class="timeline-item"><small>2025 – 2026</small><h3>Nature Uganda Association</h3><p>Projects Manager.</p></div>
+     <div class="timeline-item"><small>2025 – 2026</small><h3>BUBASA</h3><p>Projects Manager.</p></div>
+     <div class="timeline-item"><small>2024 – 2026</small><h3>BUBASA Elections</h3><p>Electoral Overseer and Presiding Officer.</p></div>
+     <div class="timeline-item"><small>UNIVERSITY ENGAGEMENT</small><h3>Cyber School Uganda</h3><p>Student Mentor supporting ICT learning.</p></div>
+     <div class="timeline-item"><small>2024 – 2026</small><h3>Gender Mainstreaming</h3><p>Ambassador, Directorate of Gender Mainstreaming and Anti-Sexual Harassment, Busitema University.</p></div>
+    </div>
+   </div>
+  </div>
+  <div style="margin-top:12px;border-top:1px solid var(--line);padding-top:15px">
+   <h3 style="font-family:var(--heading);font-size:21px;text-transform:uppercase">Academic background</h3>
+   <div class="education-row"><strong>2023–2026</strong><div><h3>Busitema University</h3><p>Bachelor of Science in Education (Computer Studies & Mathematics). CGPA: 4.08/5.00.</p></div></div>
+   <div class="education-row"><strong>2020–2022</strong><div><h3>Mbale Secondary School</h3><p>Uganda Advanced Certificate of Education (UACE).</p></div></div>
+   <div class="education-row"><strong>2016–2019</strong><div><h3>Buwagogo Secondary School</h3><p>Uganda Certificate of Education (UCE).</p></div></div>
+   <div class="education-row"><strong>2008–2015</strong><div><h3>Shikhuyu Primary School</h3><p>Primary Leaving Examination (PLE).</p></div></div>
+  </div>
+ </div><span class="page-number">15 / 16</span>
+</section>
+
+<!-- PAGE 16 -->
+<section class="page page-dark" id="contact">
+ <div class="container contact-grid">
+  <div>
+   <span class="eyebrow">15 / Contact & closing</span>
+   <h2>Let's<br><span class="green-text">create.</span></h2>
+   <p class="contact-copy">I welcome opportunities for creative projects, graphic design, website development, digital innovation, education technology and professional collaboration.</p>
+   <div class="contact-details">
+    <div class="contact-item"><small>Professional name</small><span>Emmanuel Simiyu | Emmanz Kay</span></div>
+    <div class="contact-item"><small>Professional email</small><a href="mailto:emmanzkaygraphics@gmail.com">emmanzkaygraphics@gmail.com</a></div>
+    <div class="contact-item"><small>Additional email</small><a href="mailto:emmansimiyu129@gmail.com">emmansimiyu129@gmail.com</a></div>
+    <div class="contact-item"><small>Phone / WhatsApp</small><a href="https://wa.me/256789575246">+256 789 575 246</a></div>
+    <div class="contact-item"><small>Location</small><span>Uganda</span></div>
+    <div class="contact-item"><small>Online portfolio / brand</small><a href="https://emmanz-kay-graphics.vercel.app/" target="_blank" rel="noopener">Emmanz Kay Graphics ↗</a></div>
+   </div>
+  </div>
+  <div class="contact-art">
+   <span class="eyebrow" style="color:#fff">Emmanz Kay</span>
+   <h3>Transforming<br>ideas into<br>reality.</h3>
+   <p>Graphic Design · AI Creativity · Web Development</p>
+   <div style="height:5px;background:var(--green);margin-top:30px"></div>
+   <p style="margin-top:24px;font-family:var(--editorial);font-size:20px">Thank you for exploring my work.</p>
+  </div>
+ </div>
+ <span class="page-number">16 / 16</span>
+</section>
+
+<footer class="footer"><span>© 2026 Emmanuel Simiyu | Emmanz Kay</span><span>Graphic Design · AI Creativity · Web Development</span><span>Uganda</span></footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+ <button class="lightbox-close" id="lightboxClose" aria-label="Close image preview">&times;</button>
+ <img id="lightboxImage" src="" alt="Expanded portfolio image">
+</div>
+
+<script>
+const menuToggle=document.getElementById('menuToggle');
+const navLinks=document.getElementById('navLinks');
+menuToggle.addEventListener('click',()=>navLinks.classList.toggle('open'));
+document.querySelectorAll('.nav-links a').forEach(link=>link.addEventListener('click',()=>navLinks.classList.remove('open')));
+
+const filterButtons=document.querySelectorAll('.filter-btn');
+const projectCards=document.querySelectorAll('.project-card');
+filterButtons.forEach(button=>button.addEventListener('click',()=>{
+ const filter=button.dataset.filter;
+ filterButtons.forEach(btn=>btn.classList.remove('active'));
+ button.classList.add('active');
+ projectCards.forEach(card=>{
+  const categories=(card.dataset.category||'').split(' ');
+  card.classList.toggle('hidden',filter!=='all'&&!categories.includes(filter));
+ });
+}));
+
+const lightbox=document.getElementById('lightbox');
+const lightboxImage=document.getElementById('lightboxImage');
+function openImage(src,alt='Portfolio image'){
+ lightboxImage.src=src;
+ lightboxImage.alt=alt;
+ lightbox.classList.add('open');
+}
+document.querySelectorAll('[data-lightbox]').forEach(item=>item.addEventListener('click',()=>{
+ const img=item.querySelector('img');
+ if(img)openImage(img.src,img.alt);
+}));
+document.getElementById('lightboxClose').addEventListener('click',()=>{
+ lightbox.classList.remove('open');lightboxImage.src='';
+});
+lightbox.addEventListener('click',event=>{
+ if(event.target===lightbox){lightbox.classList.remove('open');lightboxImage.src='';}
+});
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'){lightbox.classList.remove('open');lightboxImage.src='';}
+});
+function downloadPortfolioPDF(){window.print();}
+</script>
+</body>
+</html>
